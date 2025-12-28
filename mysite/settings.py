@@ -56,7 +56,7 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [],
-        'APP_DIRS': True,
+        'APP_DIRS': True, # 앱 디렉터리 내의 templates 폴더를 템플릿 디렉터리로 인식
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
