@@ -1,0 +1,26 @@
+{% extends 'board/base.html' %}
+{% block title %}목록{% endblock %}
+
+{% block content %}
+{% if board_list %} <!-- view에서 전달받은 board_list가 비어있지 않으면 -->
+    <table border="1"> <!-- 테이블 생성 -->
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>조회수</th>
+        </tr>
+    {% for board in board_list %} <!-- table의 내용은 -->
+        <tr>
+            <td>{{ board.id }}</td>
+            <td><a href="{% url 'board:read' board.id %}">{{ board.title }}</a></td>
+            <td>{{ board.writer }}</td>
+            <td>{{ board.readcount }}</td>
+        </tr>
+    {% endfor %}
+    </table>
+{% else %} <!-- board_list가 비어있으면 -->
+    <p>등록된 게시물이 없습니다.</p>
+{% endif %}
+<a href="{% url 'board:regist' %}"><button>글 등록</button></a>
+{% endblock %}

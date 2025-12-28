@@ -1,6 +1,6 @@
 from django.db import models
 
-# Create your models here.
+# 모델 정의는 프로젝트 초기에, views와 템플릿은 이후에 작성하는 것이 일반적입니다. views와 템플릿의 순서는 유기적으로
 from django.utils import timezone
 
 class Board(models.Model):

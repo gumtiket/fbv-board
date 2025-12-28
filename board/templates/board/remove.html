@@ -1,0 +1,11 @@
+{% extends 'board/base.html' %}
+{% block title %}삭제{% endblock %}
+
+{% block content %}
+<form method="post" action="#">
+    {% csrf_token %}
+    <p>{{ board.title }}을 정말로 삭제하시겠습니까?</p>
+    <button type="submit">삭제</button>
+    <a href="{% url 'board:read' board.id %}"><button type="button">취소</button></a>
+</form>
+{% endblock %}

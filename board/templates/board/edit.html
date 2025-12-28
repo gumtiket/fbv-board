@@ -1,0 +1,25 @@
+{% extends 'board/base.html' %}
+
+{% block title %}수정{% endblock %}
+
+{% block content %}
+<form method="post" action="#">
+    {% csrf_token %}
+    <input type="hidden" name="writer" value="{{ board.writer }}"> <!-- 작성자 정보를 hidden 필드로 전달, 작성자는 수정 불가 -->
+    <table border="1">
+        <tr>
+            <th>제목</th>
+            <td><input type="text" name="title" value="{{ board.title }}"></td>
+        </tr>
+        <tr>
+            <th>작성자</th>
+            <td><input type="text" name="writer" value="{{ board.writer }}" disabled></td> <!-- 작성자는 수정 불가 -->
+        </tr>
+        <tr>
+            <th>내용</th>
+            <td><textarea name="content">{{ board.content }}</textarea></td>
+        </tr>
+    </table>
+    <button type="submit">수정</button>
+</form>
+{% endblock %}
